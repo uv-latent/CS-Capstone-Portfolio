@@ -1,0 +1,35 @@
+name: Verify portfolio labs
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  linux-labs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the system report
+        shell: bash
+        run: |
+          bash -n ShellScripts/sysinfo.sh
+          STUDENT_NAME=Demo STUDENT_ROLL=CI ./ShellScripts/sysinfo.sh > "$RUNNER_TEMP/report.txt"
+          grep -F 'System report | Demo | Roll CI' "$RUNNER_TEMP/report.txt"
+          grep -E '^Physical cores: [1-9][0-9]*$' "$RUNNER_TEMP/report.txt"
+          grep -Fx 'Report generated successfully.' "$RUNNER_TEMP/report.txt"
+      - name: Back up and restore a folder
+        shell: bash
+        run: |
+          export HOME="$RUNNER_TEMP/backup-test"
+          source_dir="$HOME/sample project"
+          mkdir -p "$source_dir"
+          echo 'restore check' > "$source_dir/note.txt"
+          if ./ShellScripts/backup.sh; then exit 1; fi
+          if ./ShellScripts/backup.sh "$HOME/missing"; then exit 1; fi
+          ./ShellScripts/backup.sh "$source_dir"
+          archives=("$HOME"/DeveloperPortfolio_Backups/backup_*.tar.gz)
+          tar -xOf "${archives[0]}" 'sample project/note.txt' | cmp - "$source_dir/note.txt"
+          grep -F ' OK backup_' "$HOME/DeveloperPortfolio_Backups/backup.log"
+      - name: Check saved API data
+        run: |
+          jq -e '.login == "ayushkindo"' API/github_profile.json
+          jq -e 'length == 100' API/sample_posts.json
+          python3 API/api_summary.py

@@ -1,0 +1,23 @@
+$ ls -la ~ (public excerpt)
+drwxr-xr-x. 1 ayushkindo ayushkindo   10 Dec  1 14:01 Documents
+drwxr-xr-x. 1 ayushkindo ayushkindo   82 Dec  1 14:06 Downloads
+drwxr-xr-x. 1 ayushkindo ayushkindo   22 Dec  1 11:07 Pictures
+
+$ ps aux | head -10 (command arguments omitted for publication)
+USER PID %CPU %MEM VSZ RSS TTY STAT START TIME COMMAND
+ayushki+ 1 0.0 0.0 312540 12584 ? Ss 14:14 0:00 codex-linux-sandbox
+ayushki+ 2 0.0 0.0 232936 3760 ? S 14:14 0:00 /bin/bash
+ayushki+ 9 0.0 0.0 234316 4212 ? R 14:14 0:00 ps
+ayushki+ 10 0.0 0.0 231128 2240 ? S 14:14 0:00 head
+ayushki+ 11 0.0 0.0 235620 4508 ? S 14:14 0:00 awk
+
+$ df -h (system volumes excerpt)
+Filesystem      Size  Used Avail Use% Mounted on
+composefs        44M   44M     0 100% /
+/dev/nvme0n1p8  240G   31G  208G  13% /var/home
+/dev/nvme0n1p7  2.0G  244M  1.6G  14% /boot
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       5.3Gi       389Mi       215Mi       8.9Gi       9.0Gi
+Swap:          7.2Gi          0B       7.2Gi

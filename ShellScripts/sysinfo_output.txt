@@ -1,0 +1,13 @@
+System report | Utkarsh Verma | Roll provided at live evaluation | 2026-12-01
+CPU model: AMD Ryzen 7 260 w/ Radeon 780M Graphics
+Physical cores: 8
+Memory total: 14Gi
+Memory used:  5.2Gi
+
+Top 3 processes by CPU
+%CPU     PID COMMAND
+ 0.0       1 codex
+ 0.0       2 bash
+ 0.0      13 bash
+
+Report generated successfully.
