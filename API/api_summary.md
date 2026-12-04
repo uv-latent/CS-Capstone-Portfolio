@@ -7,8 +7,8 @@ A client sends an HTTP request to the URL of a resource. A REST API returns a re
 From the repository root, run the following commands in Bash. Each download replaces its saved response only after curl succeeds and jq recognizes the expected data.
 
 ```bash
-curl -fsSL https://api.github.com/users/ayushkindo -o API/profile.tmp &&
-  jq -e '.login == "ayushkindo"' API/profile.tmp > /dev/null &&
+curl -fsSL https://api.github.com/users/uv-latent -o API/profile.tmp &&
+  jq -e '.login == "uv-latent"' API/profile.tmp > /dev/null &&
   mv API/profile.tmp API/github_profile.json
 
 curl -fsSL https://jsonplaceholder.typicode.com/posts -o API/posts.tmp &&

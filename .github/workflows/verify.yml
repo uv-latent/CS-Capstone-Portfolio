@@ -30,6 +30,6 @@ jobs:
           grep -F ' OK backup_' "$HOME/DeveloperPortfolio_Backups/backup.log"
       - name: Check saved API data
         run: |
-          jq -e '.login == "ayushkindo"' API/github_profile.json
+          jq -e '.login == "uv-latent"' API/github_profile.json
           jq -e 'length == 100' API/sample_posts.json
           python3 API/api_summary.py

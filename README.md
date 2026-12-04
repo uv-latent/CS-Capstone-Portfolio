@@ -11,7 +11,7 @@ A first-semester computer science portfolio for [Utkarsh Verma](https://github.c
 
 [Six-page submission report](Portfolio/Capstone_Report.pdf) · [81-page evidence archive](Portfolio/Capstone_Evidence_Archive.pdf) · [Browse screenshots by lab and topic](Screenshots/LabArchive/README.md)
 
-[Capstone plan and live demonstration checklist](CAPSTONE_PLAN.md) · [LinkedIn](https://www.linkedin.com/in/ayushkindo) · [Portfolio website](https://uv-latent.github.io/CS-Capstone-Portfolio/)
+[Capstone plan and live demonstration checklist](CAPSTONE_PLAN.md) · [Portfolio website](https://uv-latent.github.io/CS-Capstone-Portfolio/)
 
 ## Run the labs
 
